@@ -33,6 +33,11 @@ export const NavigationBarFront = () => {
           Notes App
         </Link>
       </div>
+      {authenticatedUser && (
+        <div className="text-lg font-semibold text-slate-700 dark:text-slate-200">
+          Hi, {authenticatedUser.name}!
+        </div>
+      )}
       <div className="flex items-center gap-3">
         {authenticatedUser && (
           <Link

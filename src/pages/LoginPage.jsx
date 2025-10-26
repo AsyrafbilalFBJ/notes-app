@@ -3,7 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { AuthorizationContext } from "../contexts/LocaleContext";
 import { useInput } from "../hooks/useInput";
 import { useLocalization } from "../hooks/useLocalization";
-import { login, putAccessToken } from "../utils/network-data";
+import { login, putAccessToken, getUserLogged } from "../utils/network-data";
 import { FiBookOpen } from "react-icons/fi";
 
 export const LoginPage = () => {
@@ -18,7 +18,10 @@ export const LoginPage = () => {
     const { error, data } = await login(credentials);
     if (!error) {
       putAccessToken(data.accessToken);
-      setAuthenticatedUser(data);
+      const { error: userError, data: userData } = await getUserLogged();
+      if (!userError) {
+        setAuthenticatedUser(userData);
+      }
       navigate("/");
     }
   };
